@@ -85,11 +85,11 @@ api.interceptors.response.use(
 
 // Auth API
 export const authAPI = {
-  login: async (email, password, remember = false) => {
+  login: async (userData) => {
     const response = await api.post('/auth/login', {
-      email,
-      password,
-      remember,
+      email: userData.email,
+      password: userData.password,
+      remember: userData.remember || false,
     });
     
     if (response.data.success && response.data.data.token) {
@@ -99,11 +99,11 @@ export const authAPI = {
     return response.data;
   },
 
-  register: async (email, username, password) => {
+  register: async (userData) => {
     const response = await api.post('/auth/register', {
-      email,
-      username,
-      password,
+      email: userData.email,
+      username: userData.username,
+      password: userData.password,
     });
     
     if (response.data.success && response.data.data.token) {

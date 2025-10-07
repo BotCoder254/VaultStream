@@ -781,49 +781,7 @@ func (fs *FileSystemStorage) copyFile(src, dst string) error {
 	return err
 }
 
-// Versioning methods
-func (fs *FileSystemStorage) GetObjectVersions(bucketName, objectKey string) ([]ObjectVersion, error) {
-	if !fs.BucketExists(bucketName) {
-		return nil, fmt.Errorf("bucket does not exist")
-	}
-
-	metaPath := filepath.Join(fs.basePath, ".meta", "objects", bucketName, objectKey+".meta.json")
-	
-	var metadata ObjectVersionsMetadata
-	if data, err := os.ReadFile(metaPath); err == nil {
-		json.Unmarshal(data, &metadata)
-	}
-
-	// If no metadata exists, create version for current object if it exists
-	objectPath := filepath.Join(fs.basePath, bucketName, objectKey)
-	if len(metadata.Versions) == 0 {
-		if stat, err := os.Stat(objectPath); err == nil {
-			// Calculate ETag
-			file, err := os.Open(objectPath)
-			if err == nil {
-				hasher := sha256.New()
-				io.Copy(hasher, file)
-				file.Close()
-				etag := hex.EncodeToString(hasher.Sum(nil))
-
-				version := ObjectVersion{
-					VersionID:    "1",
-					Size:         stat.Size(),
-					LastModified: stat.ModTime(),
-					ETag:         etag,
-					IsLatest:     true,
-				}
-				metadata.Versions = []ObjectVersion{version}
-				metadata.Current = "1"
-				
-				// Save metadata
-				fs.saveVersionsMetadata(bucketName, objectKey, metadata)
-			}
-		}
-	}
-
-	return metadata.Versions, nil
-}
+// Versioning methods section - duplicate methods removed
 
 func (fs *FileSystemStorage) RestoreObjectVersion(bucketName, objectKey, versionID string) error {
 	if !fs.BucketExists(bucketName) {
@@ -985,7 +943,7 @@ func (fs *FileSystemStorage) SearchObjects(query string, filters []string) ([]Ob
 	}
 
 	for _, bucket := range buckets {
-		objects, err := fs.ListObjectsInBucket(bucket.Name, "")
+		objects, err := fs.ListObjects(bucket.Name)
 		if err != nil {
 			continue // Skip bucket if error
 		}

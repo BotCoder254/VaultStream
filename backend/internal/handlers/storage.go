@@ -671,35 +671,7 @@ func getBaseURL() string {
 	return "http://localhost:8080"
 }
 
-// Versioning handlers
-func (h *Handlers) GetObjectVersions(w http.ResponseWriter, r *http.Request) {
-	vars := mux.Vars(r)
-	bucketName := vars["bucket"]
-	objectKey := vars["object"]
-
-	// Decode object key
-	decodedKey, err := url.QueryUnescape(objectKey)
-	if err != nil {
-		h.sendError(w, "Invalid object key", http.StatusBadRequest)
-		return
-	}
-
-	versions, err := h.storage.GetObjectVersions(bucketName, decodedKey)
-	if err != nil {
-		h.sendError(w, "Failed to get object versions", http.StatusInternalServerError)
-		return
-	}
-
-	response := Response{
-		Success: true,
-		Data: map[string]interface{}{
-			"versions": versions,
-		},
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(response)
-}
+// Versioning handlers - duplicate GetObjectVersions method removed
 
 func (h *Handlers) RestoreObjectVersion(w http.ResponseWriter, r *http.Request) {
 	vars := mux.Vars(r)
