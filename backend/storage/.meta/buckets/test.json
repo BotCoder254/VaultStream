@@ -1,0 +1,11 @@
+{
+  "id": "bucket_test_1759797780",
+  "name": "test",
+  "created_at": "2025-10-07T03:43:00.5810618+03:00",
+  "object_count": 1,
+  "total_size": 189872,
+  "acl": {
+    "owner": "default",
+    "public": false
+  }
+}

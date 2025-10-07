@@ -1,0 +1,11 @@
+{
+  "id": "bucket_demo-bucket_1759808208",
+  "name": "demo-bucket",
+  "created_at": "2025-10-07T06:36:48.6975307+03:00",
+  "object_count": 5,
+  "total_size": 186,
+  "acl": {
+    "owner": "default",
+    "public": false
+  }
+}

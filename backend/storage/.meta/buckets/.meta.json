@@ -1,0 +1,11 @@
+{
+  "id": "bucket_.meta_1759797780",
+  "name": ".meta",
+  "created_at": "2025-10-07T03:43:00.6944816+03:00",
+  "object_count": 2,
+  "total_size": 435,
+  "acl": {
+    "owner": "default",
+    "public": false
+  }
+}

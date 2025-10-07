@@ -1,0 +1,11 @@
+{
+  "id": "bucket_.thumbs_1759797870",
+  "name": ".thumbs",
+  "created_at": "2025-10-07T03:44:30.4161388+03:00",
+  "object_count": 1,
+  "total_size": 189872,
+  "acl": {
+    "owner": "default",
+    "public": false
+  }
+}
